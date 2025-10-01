@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Governança de Crédito Imobiliário</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef3 100%);
+            color: #002818;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 40, 24, 0.1);
+            border-left: 6px solid #0E6248;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #002818;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #0E6248;
+            font-weight: 500;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 12px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 40, 24, 0.1);
+            min-height: 500px;
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h2 {
+            font-size: 2em;
+            color: #002818;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: #0E6248;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .alert-box {
+            border-left: 4px solid #0E6248;
+            background: #E6F4EF;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .alert-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .alert-box ul {
+            margin-left: 25px;
+            line-height: 1.8;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #0E6248 0%, #14987e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .question-box p {
+            font-size: 1.3em;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .section-box {
+            background: #f8fafb;
+            border: 2px solid #0E6248;
+            padding: 25px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .section-box h4 {
+            color: #002818;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .section-box ul {
+            margin-left: 25px;
+        }
+
+        .section-box li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #0E6248;
+        }
+
+        .card.negative {
+            background: #fff5f5;
+            border-color: #002818;
+        }
+
+        .card.positive {
+            background: #E6F4EF;
+            border-color: #0E6248;
+        }
+
+        .card h4 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .card-item {
+            padding: 15px;
+            margin: 12px 0;
+            border-left: 4px solid #0E6248;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .card-item strong {
+            display: block;
+            color: #002818;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .card-item p {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .phase-box {
+            background: #E6F4EF;
+            border-left: 5px solid #0E6248;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .phase-box h3 {
+            color: #002818;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .phase-box .objective {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0E6248;
+        }
+
+        .phase-box ul {
+            margin-left: 25px;
+        }
+
+        .phase-box li {
+            margin: 8px 0;
+        }
+
+        .phase-box .deliverable {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #0E6248;
+            font-weight: 600;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .nav-button {
+            background: #0E6248;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: #14987e;
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 32px;
+            border-radius: 6px;
+            background: #0E6248;
+        }
+
+        .counter {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #0E6248 0%, #14987e 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .cta-box h3 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+
+        .decision-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .quote-box {
+            background: #E6F4EF;
+            border: 3px solid #0E6248;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .quote-box p {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #002818;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .slide {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Governança de Crédito Imobiliário</h1>
+            <p>Da Estratégia à Execução: Construindo Políticas Antes de Implementar a Ferramenta</p>
+        </div>
+
+        <div class="slide active">
+            <h2>O Desafio Atual</h2>
+            <p class="subtitle">Precisamos estruturar nossa estratégia de crédito</p>
+            
+            <div class="alert-box">
+                <h3>🎯 Situação Observada</h3>
+                <ul>
+                    <li>Aprovações de venda seguem critérios não uniformes</li>
+                    <li>Nosso apetite de risco não está claramente definido</li>
+                    <li>Respondemos aos problemas de forma reativa</li>
+                    <li>As ferramentas disponíveis podem ser melhor aproveitadas</li>
+                </ul>
+            </div>
+            
+            <div class="question-box">
+                <p>"Qual é o nosso posicionamento: buscar volume de vendas ou priorizar qualidade da carteira?"</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>"E se Quisermos os Dois?"</h2>
+            <p class="subtitle">Equilíbrio é válido, mas precisa ser quantificado</p>
+            
+            <div class="alert-box">
+                <h3>✅ Resposta: Equilíbrio é Totalmente Viável!</h3>
+                <p style="line-height: 1.7; margin-top: 10px;">
+                    Mas precisamos <strong>quantificar</strong> o que "equilíbrio" significa na prática. Caso contrário, 
+                    cada aprovador vai interpretar de forma diferente, e não teremos governança.
+                </p>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #0E6248 0%, #14987e 100%); color: white; padding: 30px; border-radius: 10px; margin: 25px 0; text-align: center;">
+                <h3 style="font-size: 1.5em; margin-bottom: 20px;">Matriz de Posicionamento Estratégico</h3>
+                <div style="position: relative; height: 300px; background: white; border-radius: 10px; padding: 20px;">
+                    <div style="position: absolute; top: 10px; left: 50%; transform: translateX(-50%); color: #0E6248; font-weight: 700;">ALTA QUALIDADE</div>
+                    <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: #002818; font-weight: 700;">BAIXA QUALIDADE</div>
+                    <div style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%) rotate(-90deg); color: #002818; font-weight: 700; white-space: nowrap;">BAIXO VOLUME</div>
+                    <div style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%) rotate(90deg); color: #0E6248; font-weight: 700; white-space: nowrap;">ALTO VOLUME</div>
+                    
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 2px; height: 100%; background: #ccc;"></div>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 2px; background: #ccc;"></div>
+                    
+                    <div style="position: absolute; top: 30%; left: 30%; background: #E6F4EF; border: 2px solid #0E6248; padding: 10px; border-radius: 8px; font-size: 0.85em; color: #002818;">
+                        <strong>Cenário B</strong><br>Qualidade 70%
+                    </div>
+                    <div style="position: absolute; top: 45%; left: 45%; background: #fff5e6; border: 2px solid #14987e; padding: 10px; border-radius: 8px; font-size: 0.85em; color: #002818;">
+                        <strong>Cenário C</strong><br>Equilíbrio 50/50
+                    </div>
+                    <div style="position: absolute; top: 60%; left: 60%; background: #fff5f5; border: 2px solid #002818; padding: 10px; border-radius: 8px; font-size: 0.85em; color: #002818;">
+                        <strong>Cenário A</strong><br>Volume 70%
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.05em; font-weight: 500;">Onde queremos estar nessa matriz?</p>
+            </div>
+
+            <div class="alert-box warning">
+                <h3>🎯 Perguntas para Quantificar o Equilíbrio</h3>
+                <ul style="margin-left: 25px; margin-top: 15px; line-height: 1.8;">
+                    <li><strong>Inadimplência Alvo:</strong> Qual % de inadimplência >90 dias consideramos aceitável? 5%? 10%? 15%?</li>
+                    <li><strong>Trade-off de Volume:</strong> Podemos reduzir quantos % de vendas para melhorar a carteira? 5%? 10%?</li>
+                    <li><strong>Securitização:</strong> É objetivo estratégico ter carteira vendável no mercado?</li>
+                    <li><strong>Decisão de Borda:</strong> Cliente score 550 + meta apertada = aprova ou recusa?</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Cenários de Equilíbrio</h2>
+            <p class="subtitle">Simulações práticas para decisão estratégica</p>
+            
+            <div class="phase-box" style="background: #fff5f5; border-left-color: #002818;">
+                <h3>📊 Cenário A: Priorizando Volume (70/30)</h3>
+                <div class="grid-2" style="margin-top: 15px;">
+                    <div>
+                        <p class="objective">Parâmetros de Aprovação</p>
+                        <ul>
+                            <li>Score mínimo: 500</li>
+                            <li>Comprometimento: até 40%</li>
+                            <li>Meta: 100 vendas/mês</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="objective">Resultados Esperados</p>
+                        <ul>
+                            <li>Inadimplência: 20-25%</li>
+                            <li>Securitização: Difícil (deságio 30-40%)</li>
+                            <li><strong>Impacto:</strong> Vendas altas hoje, problemas de caixa amanhã</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase-box" style="background: #fff5e6; border-left-color: #14987e;">
+                <h3>📊 Cenário C: Equilíbrio Quantificado (50/50)</h3>
+                <div class="grid-2" style="margin-top: 15px;">
+                    <div>
+                        <p class="objective">Parâmetros de Aprovação</p>
+                        <ul>
+                            <li>Score mínimo: 600</li>
+                            <li>Comprometimento: até 35%</li>
+                            <li>Meta: 85 vendas/mês</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="objective">Resultados Esperados</p>
+                        <ul>
+                            <li>Inadimplência: 10-12%</li>
+                            <li>Securitização: Viável (deságio 20-25%)</li>
+                            <li><strong>Impacto:</strong> Redução moderada, carteira razoável</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phase-box" style="background: #E6F4EF; border-left-color: #0E6248;">
+                <h3>📊 Cenário B: Priorizando Qualidade (30/70)</h3>
+                <div class="grid-2" style="margin-top: 15px;">
+                    <div>
+                        <p class="objective">Parâmetros de Aprovação</p>
+                        <ul>
+                            <li>Score mínimo: 650</li>
+                            <li>Comprometimento: até 30%</li>
+                            <li>Meta: 75 vendas/mês</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="objective">Resultados Esperados</p>
+                        <ul>
+                            <li>Inadimplência: 5-8%</li>
+                            <li>Securitização: Fácil (deságio 10-15%)</li>
+                            <li><strong>Impacto:</strong> Vendas menores hoje, fluxo saudável</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h3>💡 Benchmark de Mercado</h3>
+                <p style="line-height: 1.7; margin-top: 10px;">
+                    As grandes incorporadoras que conseguem securitizar bem (MRV, Direcional) trabalham com 
+                    <strong>inadimplência entre 5-10%</strong>. Se queremos "os dois", precisamos estar nessa faixa. 
+                    Isso significa que algumas vendas serão recusadas.
+                </p>
+            </div>
+
+            <div class="question-box">
+                <p>"Qual desses cenários representa o 'equilíbrio' que temos em mente? Podemos começar conservador e ajustar trimestralmente baseado em dados reais."</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>As Questões Fundamentais</h2>
+            <p class="subtitle">Definições estratégicas que precedem qualquer ferramenta</p>
+            
+            <div class="section-box">
+                <h4>📊 1. NÍVEL ESTRATÉGICO: Nosso Apetite de Risco</h4>
+                <ul>
+                    <li>Qual percentual de inadimplência consideramos aceitável?</li>
+                    <li>Como equilibramos custo de distrato vs. inadimplência de longo prazo?</li>
+                    <li>Nossa prioridade: velocidade de venda ou qualidade para securitização?</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <h4>📋 2. NÍVEL TÁTICO: Políticas Comerciais</h4>
+                <ul>
+                    <li>Critérios para aprovação automática (score, renda, comprometimento)</li>
+                    <li>Quais produtos combinam com quais perfis de cliente?</li>
+                    <li>Em quais situações é necessária análise manual ou exceção?</li>
+                    <li>Como acompanharemos a efetividade das políticas?</li>
+                </ul>
+            </div>
+
+            <div class="section-box">
+                <h4>⚙️ 3. NÍVEL OPERACIONAL: Execução do Dia a Dia</h4>
+                <ul>
+                    <li>Definição de alçadas de aprovação</li>
+                    <li>Informações obrigatórias no processo de venda</li>
+                    <li>Documentação de exceções e registro de aprendizados</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Diagnóstico: Situação Atual</h2>
+            <p class="subtitle">Avaliando recursos disponíveis e lacunas existentes</p>
+            
+            <div class="grid-2">
+                <div class="card negative">
+                    <h4>⚠️ Áreas a Desenvolver</h4>
+                    <div class="card-item">
+                        <strong>Política de Crédito Formalizada</strong>
+                        <p>Definição clara de critérios de aprovação e rejeição</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Apetite de Risco Definido</strong>
+                        <p>Estabelecer limites aceitáveis de inadimplência</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Governança de Exceções</strong>
+                        <p>Processo estruturado para aprovações fora da política</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Matriz Produto x Perfil</strong>
+                        <p>Diretrizes sobre adequação de produtos por cliente</p>
+                    </div>
+                </div>
+
+                <div class="card positive">
+                    <h4>✅ Recursos Disponíveis</h4>
+                    <div class="card-item">
+                        <strong>Liquid Pass</strong>
+                        <p>Análise de score, bureau e capacidade de renda</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Liquid Play</strong>
+                        <p>Indicadores de inadimplência e rating</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Base Histórica</strong>
+                        <p>Dados de vendas para análise retrospectiva</p>
+                    </div>
+                    <div class="card-item">
+                        <strong>Processo Aprovador Atual</strong>
+                        <p>Fluxo manual em operação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Conhecendo a Liquid</h2>
+            <p class="subtitle">Plataforma de IA para Crédito Imobiliário</p>
+            
+            <div class="alert-box">
+                <h3>🚀 O que é a Liquid?</h3>
+                <p style="line-height: 1.7; margin-top: 10px;">
+                    Plataforma de Inteligência Artificial especializada em decisões de crédito no mercado imobiliário brasileiro. 
+                    Em 18 meses de operação, já movimentou <strong>R$ 2,4 bilhões</strong> em transações e atende mais de 
+                    <strong>50 incorporadoras</strong> com mais de 200 projetos ativos.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card positive">
+                    <h4>📊 Liquid Pass - Análise de Crédito</h4>
+                    <ul style="margin-left: 20px; font-size: 0.9em; line-height: 1.7;">
+                        <li><strong>400+ indicadores</strong> financeiros integrados</li>
+                        <li>Score proprietário + renda estimada</li>
+                        <li>Consulta bureaus em tempo real</li>
+                        <li>Análise de comprometimento de renda</li>
+                        <li>Personalização por SPE/empreendimento</li>
+                        <li>Integração direta com CV (dados imutáveis)</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px; border-left: 4px solid #0E6248;">
+                        <strong style="color: #0E6248;">Resultado:</strong> Decisões mais rápidas e precisas
+                    </div>
+                </div>
+
+                <div class="card positive">
+                    <h4>📈 Liquid Play - Monitoramento</h4>
+                    <ul style="margin-left: 20px; font-size: 0.9em; line-height: 1.7;">
+                        <li>Diagnóstico One Shot da carteira</li>
+                        <li>Indicadores por rating/score/faixa de atraso</li>
+                        <li>Comparativos evolutivos mês a mês</li>
+                        <li>Análise de comprometimento e restrição</li>
+                        <li>Otimização para securitização (Pricing)</li>
+                        <li>Cenários de risco para evitar deságio</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px; border-left: 4px solid #0E6248;">
+                        <strong style="color: #0E6248;">Resultado:</strong> Visão completa da saúde da carteira
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box" style="background: #E0F9F3; border-left-color: #14987e; margin-top: 20px;">
+                <h3>💼 Clientes de Referência</h3>
+                <p style="margin-top: 10px;">Direcional, MRV, Realia, Vivare, Masa, Gamapro e outras grandes incorporadoras nacionais</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Benefícios da Liquid por Área</h2>
+            <p class="subtitle">Impacto estratégico em toda a organização</p>
+            
+            <div class="section-box" style="background: #f0f9ff; border-color: #14987e;">
+                <h4>💰 Para o Financeiro / CFO</h4>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Otimização de Liquidez:</strong> Carteira qualificada para securitização com menor deságio</li>
+                    <li><strong>Previsibilidade:</strong> Monitoramento em tempo real dos recebíveis e cenários de risco</li>
+                    <li><strong>Decisões Data-Driven:</strong> 400+ indicadores ao invés de intuição</li>
+                    <li><strong>Padronização:</strong> Dados prontos para apresentar a investidores</li>
+                </ul>
+            </div>
+
+            <div class="section-box" style="background: #f0fdf4; border-color: #0E6248;">
+                <h4>🎯 Para o Comercial / Vendas</h4>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Aprovação Rápida:</strong> Análise automatizada = menos perda de vendas</li>
+                    <li><strong>Critérios Claros:</strong> Menos conflito entre comercial e crédito</li>
+                    <li><strong>Foco em Vender:</strong> Time dedicado à venda, não à análise manual</li>
+                    <li><strong>Exceções Documentadas:</strong> Histórico de todas as aprovações fora da política</li>
+                </ul>
+            </div>
+
+            <div class="section-box" style="background: #fef3f2; border-color: #002818;">
+                <h4>🛡️ Para Crédito / Risco</h4>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Redução de Inadimplência:</strong> Melhor seleção de clientes com base em dados</li>
+                    <li><strong>Eficiência Operacional:</strong> Elimina processos manuais e planilhas</li>
+                    <li><strong>Inteligência Contínua:</strong> Aprendizado de máquina melhora ao longo do tempo</li>
+                    <li><strong>Correlação Histórica:</strong> Inadimplência x política comercial x perfil do cliente</li>
+                </ul>
+            </div>
+
+            <div class="section-box" style="background: #faf5ff; border-color: #14987e;">
+                <h4>👔 Para a Diretoria</h4>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Visibilidade Estratégica:</strong> Dashboards executivos em tempo real</li>
+                    <li><strong>Gestão de Risco:</strong> Controle do apetite de risco com dados concretos</li>
+                    <li><strong>Competitividade:</strong> Tecnologia equivalente às maiores incorporadoras</li>
+                    <li><strong>ROI Mensurável:</strong> R$ 2,4 bi movimentados, 700% de crescimento da plataforma</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>O Ponto Crítico</h2>
+            <p class="subtitle">Por que ferramenta sozinha não resolve</p>
+            
+            <div class="alert-box" style="background: #fff5f5; border-left-color: #002818;">
+                <h3>⚠️ A Liquid é uma FERRAMENTA, não uma ESTRATÉGIA</h3>
+                <div style="margin-top: 20px;">
+                    <div style="padding: 15px; background: white; border-radius: 8px; margin: 10px 0; border-left: 3px solid #002818;">
+                        <p style="font-weight: 600; color: #002818;">❌ A Liquid NÃO define seu apetite de risco</p>
+                        <p style="font-size: 0.9em; color: #555; margin-top: 5px;">Você precisa decidir: aceita 5% ou 20% de inadimplência?</p>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; margin: 10px 0; border-left: 3px solid #002818;">
+                        <p style="font-weight: 600; color: #002818;">❌ A Liquid NÃO decide quem aprovar</p>
+                        <p style="font-size: 0.9em; color: #555; margin-top: 5px;">Você parametriza: score mínimo 600? 700? Comprometimento até 30%?</p>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; margin: 10px 0; border-left: 3px solid #002818;">
+                        <p style="font-weight: 600; color: #002818;">❌ A Liquid NÃO cria suas políticas comerciais</p>
+                        <p style="font-size: 0.9em; color: #555; margin-top: 5px;">Você define: cliente com restrição pode comprar qual produto?</p>
+                    </div>
+                    <div style="padding: 15px; background: white; border-radius: 8px; margin: 10px 0; border-left: 3px solid #002818;">
+                        <p style="font-weight: 600; color: #002818;">❌ A Liquid NÃO substitui governança</p>
+                        <p style="font-size: 0.9em; color: #555; margin-top: 5px;">Você estabelece: quem aprova exceções? Como revisamos as políticas?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-box" style="margin-top: 30px;">
+                <p style="font-size: 1.2em;">"A Liquid nos dá 400 indicadores e análise de IA. Mas sem definirmos QUAIS indicadores importam e QUAIS limites são aceitáveis, estamos apenas automatizando a falta de critério."</p>
+            </div>
+
+            <div class="alert-box" style="background: #E6F4EF; border-left-color: #0E6248; margin-top: 20px;">
+                <h3>✅ A Analogia Perfeita</h3>
+                <p style="line-height: 1.7; margin-top: 10px; font-size: 1.05em;">
+                    <strong>É como ter uma Ferrari sem saber para onde dirigir.</strong><br><br>
+                    A Liquid executa com excelência as políticas que VOCÊ define. Ela é o motor potente, 
+                    mas você precisa traçar a rota estratégica.
+                </p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Decisão: Liquid Pass</h2>
+            <p class="subtitle">Manter ou Cancelar? A escolha estratégica</p>
+            
+            <div class="alert-box">
+                <h3>Contexto da Decisão</h3>
+                <ul>
+                    <li><strong>Salesforce</strong> assumirá o processo de aprovação em fevereiro/2026</li>
+                    <li><strong>Liquid Pass</strong> possui multa rescisória de R$ 11.760</li>
+                    <li><strong>Crítico:</strong> Salesforce NÃO inclui análise de score, renda estimada ou comportamento financeiro</li>
+                    <li><strong>Liquid:</strong> 400+ indicadores, IA, histórico de crédito, correlação inadimplência x política</li>
+                </ul>
+            </div>
+
+            <div class="grid-2">
+                <div class="card negative">
+                    <h4>❌ Opção 1: Cancelar</h4>
+                    <p style="margin-bottom: 15px;"><strong>Vantagem:</strong> Economia de custo mensal</p>
+                    <p style="margin-bottom: 10px;"><strong>Perdemos:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 0.95em; line-height: 1.6;">
+                        <li>400+ indicadores de análise de crédito</li>
+                        <li>Histórico completo de crédito dos clientes</li>
+                        <li>Análise de bureau no momento da venda</li>
+                        <li>Correlação inadimplência x política comercial</li>
+                        <li>Score proprietário e renda estimada</li>
+                        <li>Inteligência para criar políticas baseadas em dados</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px;">
+                        <strong style="color: #002818;">Custo:</strong> Multa R$ 11.760 + perda de ativo estratégico
+                    </div>
+                </div>
+
+                <div class="card positive">
+                    <h4>✅ Opção 2: Manter com Propósito</h4>
+                    <p style="margin-bottom: 15px;"><strong>Mantemos:</strong></p>
+                    <ul style="margin-left: 20px; font-size: 0.95em; line-height: 1.6;">
+                        <li>Inteligência de crédito que Salesforce não tem</li>
+                        <li>Base de dados histórica (ativo estratégico)</li>
+                        <li>Capacidade de criar e testar políticas</li>
+                        <li>Otimização para securitização (menos deságio)</li>
+                        <li>Análise estatística para governança</li>
+                        <li>Tecnologia equivalente às grandes incorporadoras</li>
+                    </ul>
+                    <div style="margin-top: 15px; padding: 12px; background: white; border-radius: 5px;">
+                        <strong style="color: #0E6248;">Investimento:</strong> Custo mensal com retorno estratégico
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box warning" style="margin-top: 20px; background: #fff5e6; border-left-color: #14987e;">
+                <p style="font-weight: 600; font-size: 1.05em;">💡 MAS ATENÇÃO: Manter a Liquid sem definir políticas claras é jogar dinheiro fora. A ferramenta só gera valor quando parametrizada com governança estruturada.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Roadmap Proposto</h2>
+            <p class="subtitle">Estruturação da governança de crédito em 3 fases</p>
+            
+            <div class="phase-box">
+                <h3>📊 FASE 1: DIAGNÓSTICO (30 dias)</h3>
+                <p class="objective">Objetivo: Compreender nosso perfil de risco atual</p>
+                <ul>
+                    <li>Análise histórica: correlação entre score/renda e inadimplência</li>
+                    <li>Mapeamento dos distratos e perfil dos clientes</li>
+                    <li>Benchmark das políticas de crédito do mercado</li>
+                    <li>Simulações de impacto no volume de vendas</li>
+                </ul>
+                <p class="deliverable">Entregável: Relatório com recomendação de apetite de risco</p>
+            </div>
+
+            <div class="phase-box">
+                <h3>📋 FASE 2: DEFINIÇÃO DE POLÍTICAS (45 dias)</h3>
+                <p class="objective">Objetivo: Estabelecer regras claras de aprovação</p>
+                <ul>
+                    <li>Matriz de aprovação automática</li>
+                    <li>Regras de exceção e alçadas de decisão</li>
+                    <li>Adequação de Produtos por Perfil</li>
+                    <li>Definição de KPIs para monitoramento</li>
+                </ul>
+                <p class="deliverable">Entregável: Manual de Política de Crédito aprovado</p>
+            </div>
+
+            <div class="phase-box">
+                <h3>⚙️ FASE 3: IMPLEMENTAÇÃO (60 dias)</h3>
+                <p class="objective">Objetivo: Operacionalizar as políticas</p>
+                <ul>
+                    <li>Configuração do sistema com as regras</li>
+                    <li>Capacitação da equipe</li>
+                    <li>Desenvolvimento de dashboards</li>
+                    <li>Ciclo de revisão trimestral</li>
+                </ul>
+                <p class="deliverable">Entregável: Processo operando com governança</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Entendendo: Securitização</h2>
+            <p class="subtitle">Por que a qualidade da carteira importa para o negócio</p>
+            
+            <div class="alert-box">
+                <h3>💰 O que é Securitização de Recebíveis?</h3>
+                <p style="line-height: 1.7; margin-top: 10px;">
+                    É vender a carteira de recebíveis futuros (parcelas dos clientes) para investidores no mercado de capitais, 
+                    recebendo o dinheiro antecipadamente.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card negative">
+                    <h4>❌ Sem Securitização</h4>
+                    <div style="padding: 15px; background: white; border-radius: 5px; margin: 10px 0;">
+                        <p style="margin-bottom: 10px;"><strong>Cliente compra R$ 500 mil</strong></p>
+                        <p style="margin-bottom: 10px;">→ 100 parcelas de R$ 5 mil</p>
+                        <p style="margin-bottom: 10px;">→ Recebe R$ 5 mil/mês por 100 meses</p>
+                        <p style="color: #002818; font-weight: 600;">⚠️ Problema: Dinheiro pingando lentamente</p>
+                    </div>
+                </div>
+
+                <div class="card positive">
+                    <h4>✅ Com Securitização</h4>
+                    <div style="padding: 15px; background: white; border-radius: 5px; margin: 10px 0;">
+                        <p style="margin-bottom: 10px;"><strong>Cliente compra R$ 500 mil</strong></p>
+                        <p style="margin-bottom: 10px;">→ Vende recebíveis para investidores</p>
+                        <p style="margin-bottom: 10px;">→ Recebe R$ 400 mil À VISTA (desconto 20%)</p>
+                        <p style="color: #0E6248; font-weight: 600;">✓ Vantagem: Liquidez imediata para novos projetos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box" style="background: #fff5f5; border-left-color: #002818;">
+                <h3>⚠️ O Porém Crítico</h3>
+                <p style="line-height: 1.7; margin-top: 10px;">
+                    <strong>Investidores só compram carteiras de BOA QUALIDADE.</strong> Eles analisam: score dos clientes, 
+                    inadimplência histórica, comprometimento de renda e garantias.
+                </p>
+                <p style="line-height: 1.7; margin-top: 15px; font-weight: 600;">
+                    Se a carteira tem muita inadimplência ou clientes de alto risco, ela NÃO É VENDÁVEL no mercado.
+                </p>
+            </div>
+
+            <div class="grid-2" style="margin-top: 25px;">
+                <div style="padding: 20px; background: #fff5f5; border: 2px solid #002818; border-radius: 10px;">
+                    <h4 style="color: #002818; margin-bottom: 15px;">📊 Estratégia: Volume</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Aprova quase todo mundo</li>
+                        <li>Bate meta de vendas rápido</li>
+                        <li>Inadimplência alta (20-30%)</li>
+                        <li><strong>Resultado:</strong> Não securitiza → dinheiro preso</li>
+                    </ul>
+                    <p style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px; font-size: 0.9em;">
+                        <strong>Exemplo:</strong> Vendeu 1000 unidades, investidores ofereceram 40% de desconto (ou recusaram)
+                    </p>
+                </div>
+
+                <div style="padding: 20px; background: #E6F4EF; border: 2px solid #0E6248; border-radius: 10px;">
+                    <h4 style="color: #0E6248; margin-bottom: 15px;">📊 Estratégia: Qualidade</h4>
+                    <ul style="margin-left: 20px; line-height: 1.8;">
+                        <li>Critérios mais rigorosos</li>
+                        <li>Vende menos no curto prazo</li>
+                        <li>Inadimplência baixa (5-8%)</li>
+                        <li><strong>Resultado:</strong> Securitiza → liquidez imediata</li>
+                    </ul>
+                    <p style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px; font-size: 0.9em;">
+                        <strong>Exemplo:</strong> Vendeu 800 unidades, securitizou com desconto de apenas 15%
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide">
+            <h2>Próximos Passos</h2>
+            <p class="subtitle">Definições e cronograma</p>
+            
+            <div class="cta-box">
+                <h3>Decisões Necessárias</h3>
+                <div class="decision-item">
+                    <p style="font-weight: 700; margin-bottom: 8px;">1. Definição do Objetivo Estratégico</p>
+                    <p>Volume máximo vs. Qualidade máxima vs. Equilíbrio quantificado</p>
+                </div>
+                <div class="decision-item">
+                    <p style="font-weight: 700; margin-bottom: 8px;">2. Liquid Pass: Manter ou Cancelar?</p>
+                    <p>Baseado na decisão de utilizar dados para construir política</p>
+                </div>
+                <div class="decision-item">
+                    <p style="font-weight: 700; margin-bottom: 8px;">3. Estrutura do Projeto</p>
+                    <p>Sponsor executivo e time multifuncional</p>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h3>⏰ Senso de Urgência</h3>
+                <p>O Salesforce será implementado em fevereiro/2026. Se não definirmos as políticas previamente, estaremos apenas automatizando o processo atual sem estruturação estratégica.</p>
+            </div>
+
+            <div class="quote-box">
+                <p>"Ferramentas não resolvem desafios de estratégia.<br>
+                Mas estratégias precisam de ferramentas para funcionar."</p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn">← Anterior</button>
+            <div class="dots" id="dotsContainer"></div>
+            <button class="nav-button" id="nextBtn">Próximo →</button>
+        </div>
+        <div class="counter" id="counter"></div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('counter');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.addEventListener('click', function() {
+                goToSlide(i);
+            });
+            dotsContainer.appendChild(dot);
+        }
+
+        function showSlide(n) {
+            slides.forEach(function(slide) {
+                slide.classList.remove('active');
+            });
+            
+            slides[n].classList.add('active');
+            
+            prevBtn.disabled = n === 0;
+            nextBtn.disabled = n === totalSlides - 1;
+            
+            updateDots(n);
+            counter.textContent = 'Slide ' + (n + 1) + ' de ' + totalSlides;
+        }
+
+        function updateDots(n) {
+            const dots = dotsContainer.querySelectorAll('.dot');
+            dots.forEach(function(dot, index) {
+                if (index === n) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        prevBtn.addEventListener('click', function() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        nextBtn.addEventListener('click', function() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+            if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
